@@ -1,60 +1,36 @@
-# Lahore Bites
-
-**Lahore Bites** is a restaurant website created as a portfolio project for a solo hackathon.
-
-## Description
-
-A modern, responsive restaurant website showcasing Lahore-inspired food, menu offerings, restaurant information, and contact options.
-
-## Features
-
-- Restaurant introduction and branding
-- Featured dishes and menu sections
-- Responsive design for mobile and desktop
-- About and contact information
-- Easy-to-update menu content
-
-## Tech Stack
-
-The project structure and technology stack will be documented as the implementation is added.
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
-This repository does not currently include source code or dependency setup files. Clone the repository and add the website implementation in the next project phase:
+First, run the development server:
 
 ```bash
-git clone https://github.com/HexRebootPK/Lahore-bites.git
-cd Lahore-bites
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Project Structure
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-```text
-Lahore-bites/
-├── README.md
-```
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## Usage
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-To run the site, open the completed HTML file in a browser or serve the project with a local development server once the source files are added.
+## Learn More
 
-## Roadmap
+To learn more about Next.js, take a look at the following resources:
 
-- [ ] Build the page structure
-- [ ] Add menu and restaurant content
-- [ ] Create responsive layouts
-- [ ] Improve accessibility and image alternatives
-- [ ] Add contact or reservation functionality
-- [ ] Deploy the finished website
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-## Contributing
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-This is a solo portfolio project. Suggestions and feedback are welcome through GitHub issues.
+## Deploy on Vercel
 
-## License
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-No license has been specified yet.
-
-## Author
-
-Created by [HexRebootPK](https://github.com/HexRebootPK).
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
