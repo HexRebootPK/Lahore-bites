@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #140e0b;
+  --foreground: #f7f1ea;
+}
+
+@theme inline {
+  --color-background: #140e0b;
+  --color-foreground: #f7f1ea;
+  --color-brand: #ff7a1a;
+  --color-ember: #ffb15a;
+  --color-ink: #140e0b;
+  --color-card: #2a1c16;
+  --color-muted: #cbb8a8;
+  --font-sans: var(--font-outfit), "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-urdu: var(--font-nastaliq), "Nirmala UI", "Segoe UI", serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Date and time pickers stay readable on the dark background. */
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+::selection {
+  background: #ff7a1a;
+  color: #140e0b;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ff7a1a;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
