@@ -71,8 +71,6 @@ export function AdminLogin() {
         {saving ? "Checking..." : "Log in"}
       </button>
       <p className="text-xs leading-5 text-muted">
-        Local demo login from backend/.env: username admin, password lahorebites.
-        Change that password before sharing the server.
       </p>
     </form>
   );
