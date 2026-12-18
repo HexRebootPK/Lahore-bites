@@ -3,9 +3,9 @@
 
 export const SITE = {
   name: "Lahore-Bites",
-  phoneDisplay: "0300 555 0142",
-  phoneTel: "+923005550142",
-  whatsapp: "923005550142",
+  phoneDisplay: "0321 1234567",
+  phoneTel: "+92321 1234567",
+  whatsapp: "923211234567",
   address: "Shop 14, MM Alam Road, Gulberg III, Lahore",
   hours: "Every day, 12:00 PM to 1:00 AM",
   mapSrc:
