@@ -39,9 +39,9 @@ from seed_data import STARTER_MENU
 
 # These defaults match backend/.env.example so the project runs before you edit .env.
 # Change them before anyone else can reach this server.
-SECRET_KEY = os.getenv("SECRET_KEY", "change-this-to-a-long-random-string")
+SECRET_KEY = os.getenv("SECRET_KEY")
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "lahorebites")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
 
 
 def seed_menu_if_empty() -> None:
