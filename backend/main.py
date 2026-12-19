@@ -19,13 +19,14 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 
 import jwt
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from database import Base, SessionLocal, engine, get_db
 from models import (
+    LoginAttempt,
     LoginIn,
     MenuItem,
     MenuItemIn,
@@ -115,10 +116,45 @@ def health():
 
 
 @app.post("/api/auth/login", response_model=TokenOut)
-def login(body: LoginIn):
+def login(
+    body: LoginIn,
+    request: Request,
+    db: Session = Depends(get_db),
+):
     # compare_digest avoids a tiny timing leak when checking the password.
     username_ok = hmac.compare_digest(body.username, ADMIN_USERNAME)
     password_ok = hmac.compare_digest(body.password, ADMIN_PASSWORD)
+
+    forwarded_for = request.headers.get("x-forwarded-for")
+    client_ip = forwarded_for.split(",", 1)[0].strip() if forwarded_for else ""
+    if not client_ip:
+        client_ip = request.client.host if request.client else "unknown"
+
+    if password_ok:
+        db.query(LoginAttempt).filter(LoginAttempt.ip == client_ip).delete(
+            synchronize_session=False
+        )
+        db.commit()
+    else:
+        now = datetime.now(timezone.utc)
+        cutoff = now - timedelta(minutes=15)
+        db.query(LoginAttempt).filter(
+            LoginAttempt.ip == client_ip,
+            LoginAttempt.attempted_at < cutoff,
+        ).delete(synchronize_session=False)
+        recent_attempts = (
+            db.query(LoginAttempt)
+            .filter(
+                LoginAttempt.ip == client_ip,
+                LoginAttempt.attempted_at >= cutoff,
+            )
+            .count()
+        )
+        db.add(LoginAttempt(ip=client_ip, attempted_at=now))
+        db.commit()
+        if recent_attempts + 1 >= 5:
+            raise HTTPException(status_code=429, detail="Too many login attempts")
+
     if not (username_ok and password_ok):
         raise HTTPException(status_code=401, detail="Wrong username or password")
 
