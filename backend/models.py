@@ -50,6 +50,19 @@ class Reservation(Base):
     )
 
 
+class LoginAttempt(Base):
+    """One failed admin password attempt from an IP address."""
+
+    __tablename__ = "login_attempts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ip: Mapped[str] = mapped_column(String(255), index=True)
+    attempted_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+    )
+
+
 class MenuItemIn(BaseModel):
     """JSON body for adding or editing a dish. The id is assigned by the database."""
 
