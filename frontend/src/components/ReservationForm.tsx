@@ -7,6 +7,21 @@ import { SITE } from "@/lib/site";
 const inputClass =
   "w-full rounded-2xl border border-white/10 bg-card px-4 py-3.5 text-base outline-none placeholder:text-muted";
 
+function formatReservationDateTime(date: string, time: string) {
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
+  const formattedDate = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(year, month - 1, day));
+  const formattedTime = `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${
+    hour < 12 ? "AM" : "PM"
+  }`;
+
+  return `${formattedDate}, ${formattedTime}`;
+}
+
 export function ReservationForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -27,19 +42,55 @@ export function ReservationForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setStatus("saving");
     setMessage("");
+
+const trimmedName = name.trim();
+if (trimmedName.length < 2) {
+setStatus("error");
+  setMessage("Please enter your full name.");
+  return;
+}
+if (/\d/.test(trimmedName)) {
+setStatus("error");
+  setMessage("Name cannot contain numbers. Please use letters only.");
+  return;
+}
+if (!/^[\p{L}][\p{L}\s'-]*$/u.test(trimmedName)) {
+setStatus("error");
+  setMessage("Please enter a valid name using letters only.");
+  return;
+    }
+
+    const normalizedPhone = phone.replace(/[\s-]/g, "");
+    if (!/^03\d{9}$/.test(normalizedPhone)) {
+      setStatus("error");
+      setMessage("Please enter a valid phone number starting with 03 and containing 11 digits.");
+      return;
+    }
+
+    const [hour, minute] = time.split(":").map(Number);
+    const timeInMinutes = hour * 60 + minute;
+    if (
+      !Number.isFinite(timeInMinutes) ||
+      (timeInMinutes > 60 && timeInMinutes < 10 * 60)
+    ) {
+      setStatus("error");
+      setMessage("Please choose a time between 10:00 AM and 1:00 AM.");
+      return;
+    }
+
+    setStatus("saving");
     try {
       await createReservation({
-        name: name.trim(),
-        phone: phone.trim(),
+        name: trimmedName,
+        phone: normalizedPhone,
         date,
         time,
         guests: Number(guests),
       });
       setStatus("saved");
       setMessage(
-        `Table requested. We will call ${phone.trim()} to confirm ${date} at ${time} for ${guests}.`,
+        `Table requested. We will call ${normalizedPhone} to confirm ${formatReservationDateTime(date, time)} for ${guests}.`,
       );
       setName("");
       setPhone("");
@@ -62,9 +113,11 @@ export function ReservationForm() {
         <input
           id="name"
           required
-          minLength={2}
           value={name}
-          onChange={(event) => setName(event.target.value)}
+          onChange={(event) => {
+            setName(event.target.value);
+            setMessage("");
+          }}
           autoComplete="name"
           className={inputClass}
           placeholder="Your name"
@@ -80,7 +133,10 @@ export function ReservationForm() {
           inputMode="tel"
           autoComplete="tel"
           value={phone}
-          onChange={(event) => setPhone(event.target.value)}
+          onChange={(event) => {
+            setPhone(event.target.value);
+            setMessage("");
+          }}
           className={inputClass}
           placeholder="03xx xxxxxxx"
         />
@@ -96,7 +152,10 @@ export function ReservationForm() {
             required
             min={today || undefined}
             value={date}
-            onChange={(event) => setDate(event.target.value)}
+            onChange={(event) => {
+              setDate(event.target.value);
+              setMessage("");
+            }}
             className={inputClass}
           />
         </div>
@@ -109,7 +168,10 @@ export function ReservationForm() {
             type="time"
             required
             value={time}
-            onChange={(event) => setTime(event.target.value)}
+            onChange={(event) => {
+              setTime(event.target.value);
+              setMessage("");
+            }}
             className={inputClass}
           />
         </div>
@@ -121,7 +183,10 @@ export function ReservationForm() {
         <select
           id="guests"
           value={guests}
-          onChange={(event) => setGuests(event.target.value)}
+          onChange={(event) => {
+            setGuests(event.target.value);
+            setMessage("");
+          }}
           className={inputClass}
         >
           {Array.from({ length: 12 }, (_, index) => index + 1).map((count) => (

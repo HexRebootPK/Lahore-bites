@@ -23,7 +23,6 @@ export function Footer() {
             <Link href="/menu">Menu</Link>
             <Link href="/reservation">Reserve</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/admin">Admin</Link>
           </p>
         </div>
       </div>

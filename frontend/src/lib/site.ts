@@ -7,7 +7,7 @@ export const SITE = {
   phoneTel: "+92321 1234567",
   whatsapp: "923211234567",
   address: "Shop 14, MM Alam Road, Gulberg III, Lahore",
-  hours: "Every day, 12:00 PM to 1:00 AM",
+  hours: "Every day, 10:00 AM to 1:00 AM",
   mapSrc:
     "https://maps.google.com/maps?q=MM%20Alam%20Road%20Gulberg%20III%20Lahore&z=16&output=embed",
 };
